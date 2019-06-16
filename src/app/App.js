@@ -14,6 +14,10 @@ function App() {
         <Header />
         <Switch>
           <Route path="/login" component={routes.login} />
+          <AuthenticatedRoute
+            path="/appointments"
+            component={routes.appointments}
+          />
           <AuthenticatedRoute path="/" component={routes.home} />
         </Switch>
       </BrowserRouter>
