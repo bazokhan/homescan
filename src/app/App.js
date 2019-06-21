@@ -18,6 +18,7 @@ function App() {
             path="/appointments"
             component={routes.appointments}
           />
+          <Route path="/:fof" component={routes.fof} />
           <AuthenticatedRoute path="/" component={routes.home} />
         </Switch>
       </BrowserRouter>
