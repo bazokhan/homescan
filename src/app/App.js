@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import { BrowserRouter, Switch, Route } from 'react-router-dom';
-import { Header } from 'layout';
+import { Header, Main } from 'layout';
 import { GridLoader } from 'react-spinners';
 import AuthContext from './auth/AuthContext';
 import routes from './routes/routes';
@@ -13,17 +13,19 @@ function App() {
     <AuthContext.Provider value={contextValue}>
       <BrowserRouter>
         <Header />
-        <Suspense fallback={<GridLoader />}>
-          <Switch>
-            <Route path="/login" component={routes.login} />
-            <AuthenticatedRoute
-              path="/appointments"
-              component={routes.appointments}
-            />
-            <Route path="/:fof" component={routes.fof} />
-            <AuthenticatedRoute path="/" component={routes.home} />
-          </Switch>
-        </Suspense>
+        <Main>
+          <Suspense fallback={<GridLoader />}>
+            <Switch>
+              <Route path="/login" component={routes.login} />
+              <AuthenticatedRoute
+                path="/appointments"
+                component={routes.appointments}
+              />
+              <Route path="/:fof" component={routes.fof} />
+              <AuthenticatedRoute path="/" component={routes.home} />
+            </Switch>
+          </Suspense>
+        </Main>
       </BrowserRouter>
     </AuthContext.Provider>
   );
