@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import { BrowserRouter, Switch, Route } from 'react-router-dom';
-import { Header } from 'layout';
+import { Header, Main } from 'layout';
 import AuthContext from './auth/AuthContext';
 import routes from './routes/routes';
 import AuthenticatedRoute from './routes/AuthenticatedRoute';
@@ -12,12 +12,14 @@ function App() {
     <AuthContext.Provider value={contextValue}>
       <BrowserRouter>
         <Header />
-        <Suspense fallback={<div />}>
-          <Switch>
-            <Route path="/login" component={routes.login} />
-            <AuthenticatedRoute path="/" component={routes.home} />
-          </Switch>
-        </Suspense>
+        <Main>
+          <Suspense fallback={<div />}>
+            <Switch>
+              <Route path="/login" component={routes.login} />
+              <AuthenticatedRoute path="/" component={routes.home} />
+            </Switch>
+          </Suspense>
+        </Main>
       </BrowserRouter>
     </AuthContext.Provider>
   );
