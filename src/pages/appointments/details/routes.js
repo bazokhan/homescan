@@ -1,9 +1,9 @@
-import loadable from 'app/routes/loadable';
+import { lazy } from 'react';
 
 export default {
-  edit: loadable(import('./edit')),
-  cancel: loadable(import('./edit')),
-  complete: loadable(import('./edit')),
-  recieve: loadable(import('./edit')),
-  refund: loadable(import('./edit'))
+  edit: lazy(() => import('./edit')),
+  cancel: lazy(() => import('./edit')),
+  complete: lazy(() => import('./edit')),
+  recieve: lazy(() => import('./edit')),
+  refund: lazy(() => import('./edit'))
 };
