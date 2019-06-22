@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { BrowserRouter, Switch, Route } from 'react-router-dom';
 import { Header } from 'layout';
 import AuthContext from './auth/AuthContext';
@@ -12,10 +12,12 @@ function App() {
     <AuthContext.Provider value={contextValue}>
       <BrowserRouter>
         <Header />
-        <Switch>
-          <Route path="/login" component={routes.login} />
-          <AuthenticatedRoute path="/" component={routes.home} />
-        </Switch>
+        <Suspense fallback={<div />}>
+          <Switch>
+            <Route path="/login" component={routes.login} />
+            <AuthenticatedRoute path="/" component={routes.home} />
+          </Switch>
+        </Suspense>
       </BrowserRouter>
     </AuthContext.Provider>
   );

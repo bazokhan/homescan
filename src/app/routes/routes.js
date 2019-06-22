@@ -1,6 +1,6 @@
-import loadable from './loadable';
+import { lazy } from 'react';
 
 export default {
-  home: loadable(import('../../pages/home')),
-  login: loadable(import('../../pages/login'))
+  home: lazy(() => import('pages/home')),
+  login: lazy(() => import('pages/login'))
 };
