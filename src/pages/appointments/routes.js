@@ -1,7 +1,7 @@
-import loadable from 'app/routes/loadable';
+import { lazy } from 'react';
 
 export default {
-  create: loadable(import('./create')),
-  details: loadable(import('./details')),
-  list: loadable(import('./list'))
+  create: lazy(() => import('./create')),
+  details: lazy(() => import('./details')),
+  list: lazy(() => import('./list'))
 };
