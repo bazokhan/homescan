@@ -7,7 +7,7 @@ import ApolloClient, {
 import { persistCache } from 'apollo-cache-persist';
 import { ApolloProvider } from 'react-apollo-hooks';
 import App from './app';
-import serverUri from './app/constants';
+import { serverUri } from './app/constants';
 import * as serviceWorker from './serviceWorker';
 
 const render = async () => {

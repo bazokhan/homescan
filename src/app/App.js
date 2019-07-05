@@ -14,20 +14,10 @@ import AuthContext from './auth/AuthContext';
 import routes from './routes/routes';
 import AuthenticatedRoute from './routes/AuthenticatedRoute';
 import useAuthToken from './auth/useAuthToken';
-
-// TODO: Replace the following with your app's Firebase project configuration
-const firebaseConfig = {
-  apiKey: '',
-  authDomain: 'homescan-pro.firebaseapp.com',
-  databaseURL: 'https://homescan-pro.firebaseio.com',
-  projectId: 'homescan-pro',
-  storageBucket: 'homescan-pro.appspot.com',
-  messagingSenderId: '69369914',
-  appId: '1:69369914:web:f23b5b5a9d32eccf'
-};
+import { serverConfig } from './constants';
 
 // Initialize Firebase
-firebase.initializeApp(firebaseConfig);
+firebase.initializeApp(serverConfig);
 console.log(firebase);
 
 function App() {
