@@ -1,5 +1,5 @@
 import React, { useState, useContext } from 'react';
-import { Redirect } from 'react-router-dom';
+import { Redirect, Link } from 'react-router-dom';
 import { useMutation } from 'react-apollo-hooks';
 import AuthContext from 'app/auth/AuthContext';
 import loginGql from './gql/login.gql';
@@ -56,6 +56,10 @@ const Login = () => {
         <button type="submit">Login</button>
       </form>
       {error && <div>{error.message}</div>}
+      <div>
+        <p>Do not have an account?</p>
+        <Link to="/signup">Signup..</Link>
+      </div>
     </div>
   );
 };
