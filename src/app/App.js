@@ -20,29 +20,42 @@ import { serverConfig } from './constants';
 firebase.initializeApp(serverConfig);
 console.log(firebase);
 
+const FirebaseContext = React.createContext();
+
+const useFirebaseContext = () => {
+  return React.useContext(FirebaseContext);
+};
+
 function App() {
   const contextValue = useAuthToken();
   return (
-    <AuthContext.Provider value={contextValue}>
-      <BrowserRouter>
-        <Header />
-        <Main>
-          <Suspense fallback={<GridLoader />}>
-            <Switch>
-              <Route path="/signup" component={routes.signup} />
-              <Route path="/login" component={routes.login} />
-              <AuthenticatedRoute
-                path="/appointments"
-                component={routes.appointments}
-              />
-              <Route path="/:fof" component={routes.fof} />
-              <AuthenticatedRoute path="/" component={routes.home} />
-            </Switch>
-          </Suspense>
-        </Main>
-      </BrowserRouter>
-    </AuthContext.Provider>
+    <FirebaseContext.Provider value={firebase}>
+      <AuthContext.Provider value={contextValue}>
+        <BrowserRouter>
+          <Header />
+          <Main>
+            <Suspense fallback={<GridLoader />}>
+              <Switch>
+                <Route path="/signup" component={routes.signup} />
+                <Route path="/login" component={routes.login} />
+                <AuthenticatedRoute
+                  path="/appointments"
+                  component={routes.appointments}
+                />
+                <AuthenticatedRoute
+                  path="/accounting"
+                  component={routes.accounting}
+                />
+                <Route path="/:fof" component={routes.fof} />
+                <AuthenticatedRoute path="/" component={routes.home} />
+              </Switch>
+            </Suspense>
+          </Main>
+        </BrowserRouter>
+      </AuthContext.Provider>
+    </FirebaseContext.Provider>
   );
 }
 
+export { useFirebaseContext };
 export default App;
