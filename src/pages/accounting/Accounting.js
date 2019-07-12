@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import PropTypes from 'prop-types';
 import { useFirebaseContext } from 'app/App';
 
 const useField = type => {
@@ -12,6 +13,10 @@ const useField = type => {
       onChange={e => setFieldState(e.target.value)}
     />
   );
+  Field.propTypes = {
+    name: PropTypes.string.isRequired,
+    placeholder: PropTypes.string.isRequired
+  };
   return [fieldState, Field];
 };
 
