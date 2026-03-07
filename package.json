@@ -2,20 +2,29 @@
   "name": "homescan",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "16.x",
+    "yarn": ">=1.22.0"
+  },
   "dependencies": {
     "apollo-boost": "^0.4.2",
     "apollo-cache-persist": "^0.1.1",
+    "firebase": "^8.10.1",
+    "formik": "^1.5.7",
     "graphql": "^14.3.1",
     "react": "^16.8.6",
     "react-apollo-hooks": "^0.4.5",
     "react-dom": "^16.8.6",
     "react-router-dom": "^5.0.1",
-    "react-scripts": "3.0.1"
+    "react-scripts": "3.0.1",
+    "react-spinners": "^0.5.4",
+    "react-table": "^6.10.0"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "deploy": "firebase deploy",
     "eject": "react-scripts eject",
     "styleguide": "styleguidist server",
     "styleguide:build": "styleguidist build",
