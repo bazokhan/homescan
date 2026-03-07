@@ -1,7 +1,7 @@
 import React from 'react';
 import { Main } from 'layout';
 import { Link } from 'react-router-dom';
-import { useTransactions } from '../Accounting';
+import { useTransactions } from '../TransactionContext';
 
 const TransactionList = () => {
   const { transactions } = useTransactions();

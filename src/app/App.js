@@ -18,7 +18,6 @@ import { serverConfig } from './constants';
 
 // Initialize Firebase
 firebase.initializeApp(serverConfig);
-console.log(firebase);
 
 const FirebaseContext = React.createContext();
 

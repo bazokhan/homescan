@@ -1,13 +1,10 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Switch, Route } from 'react-router-dom';
 import CreateTransaction from './createTransaction';
 import EditTransaction from './editTransaction';
 import TransactionList from './transactionList';
 import TransactionsReport from './transactionsReport';
-
-const TransactionContext = createContext();
-
-const useTransactions = () => useContext(TransactionContext);
+import { TransactionContext } from './TransactionContext';
 
 const Accounting = () => {
   const [transactions, setTransactions] = useState([]);
@@ -41,5 +38,4 @@ const Accounting = () => {
   );
 };
 
-export { useTransactions };
 export default Accounting;
