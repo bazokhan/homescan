@@ -3,7 +3,7 @@ import React from 'react';
 import ReactTable from 'react-table';
 import { Link } from 'react-router-dom';
 import { Main } from 'layout';
-import { useTransactions } from '../Accounting';
+import { useTransactions } from '../TransactionContext';
 import 'react-table/react-table.css';
 
 const columns = [
@@ -37,35 +37,11 @@ const columns = [
   {
     Header: '',
     accessor: 'id',
-    Cell: ({ value }) => {
-      return <Link to={`/accounting/${value}`}>Edit</Link>;
+    Cell: cell => {
+      return <Link to={`/accounting/${cell.value}`}>Edit</Link>;
     }
   }
 ];
-
-const getPivotData = (data = []) => {
-  const hashTable = data.reduce((acc, next) => {
-    const accessor = next.from;
-    if (!acc[accessor]) {
-      acc[accessor] = [{ to: next.to, amount: next.amount }];
-    } else {
-      acc[accessor] = [
-        ...acc[(accessor, { to: next.to, amount: next.amount })]
-      ];
-    }
-    return acc;
-  }, {});
-  //   let resolvedData = [];
-  //   for (const payee in hashTable) {
-  //     resolvedData.push({ payee, payments: hashTable[payee] });
-  //   }
-  const resolvedData = Object.entries(hashTable).map(entry => ({
-    payee: entry[0],
-    payments: entry[1]
-  }));
-  console.log(resolvedData);
-  return resolvedData;
-};
 
 const TransactionsReport = () => {
   const { transactions } = useTransactions();

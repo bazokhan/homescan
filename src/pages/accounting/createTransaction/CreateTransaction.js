@@ -1,6 +1,6 @@
 import React from 'react';
 import { Formik, Form, Field, ErrorMessage } from 'formik';
-import { useTransactions } from '../Accounting';
+import { useTransactions } from '../TransactionContext';
 
 const initialValues = {
   amount: 0,
