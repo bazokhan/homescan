@@ -1,10 +1,40 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import './index.css';
-import App from './App';
+import ApolloClient, {
+  InMemoryCache,
+  defaultDataIdFromObject
+} from 'apollo-boost';
+import { persistCache } from 'apollo-cache-persist';
+import { ApolloProvider } from 'react-apollo-hooks';
+import App from './app';
+import { serverUri } from './app/constants';
 import * as serviceWorker from './serviceWorker';
 
-ReactDOM.render(<App />, document.getElementById('root'));
+const render = async () => {
+  const cache = new InMemoryCache({
+    dataIdFromObject: object => defaultDataIdFromObject(object) // fall back to default handling
+  });
+  const client = new ApolloClient({
+    uri: serverUri,
+    cache
+  });
+
+  try {
+    await persistCache({ cache, storage: window.localStorage });
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.log(e);
+  }
+
+  ReactDOM.render(
+    <ApolloProvider client={client}>
+      <App />
+    </ApolloProvider>,
+    document.getElementById('root')
+  );
+};
+
+render();
 
 // If you want your app to work offline and load faster, you can change
 // unregister() to register() below. Note this comes with some pitfalls.

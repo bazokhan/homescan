@@ -1,68 +1,85 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# HomeScan
 
-## Available Scripts
+HomeScan is a React single-page application for managing internal operations, mainly:
 
-In the project directory, you can run:
+- user authentication
+- appointments workflow
+- accounting transactions and reporting
 
-### `npm start`
+The app uses GraphQL (Apollo client cache + local token state) and Firebase configuration, and appears to be designed for a small service/business admin workflow.
 
-Runs the app in the development mode.<br>
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Tech Stack
 
-The page will reload if you make edits.<br>
-You will also see any lint errors in the console.
+- React 16 (Create React App)
+- React Router v5
+- Apollo Client (`apollo-boost`) + `react-apollo-hooks`
+- Firebase SDK
+- Formik
+- React Table
 
-### `npm test`
+## Project Structure
 
-Launches the test runner in the interactive watch mode.<br>
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- `src/app`: app bootstrap, auth context, route guards, global routes
+- `src/layout`: top-level layout (`Header`, `Main`)
+- `src/pages/login`, `src/pages/signup`: auth screens
+- `src/pages/appointments`: appointments routes and screens
+- `src/pages/accounting`: transactions list/create/edit/report flows
+- `src/pages/home`: authenticated home page
 
-### `npm run build`
+## Environment Variables
 
-Builds the app for production to the `build` folder.<br>
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The app expects these variables (read in `src/app/constants.js`):
 
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
+- `REACT_APP_SERVER`
+- `REACT_APP_API_KEY`
+- `REACT_APP_AUTH_DOMAIN`
+- `REACT_APP_DB_URL`
+- `REACT_APP_PROJECT_ID`
+- `REACT_APP_BUCKET`
+- `REACT_APP_MESSAGE_ID`
+- `REACT_APP_ID`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Run Locally
 
-### `npm run eject`
+1. Use the supported Node version (required for `react-scripts@3`):
+   - `nvm use 16.20.2`
+   - If not installed yet: `nvm install 16.20.2`
+2. Install dependencies:
+   - `yarn install`
+3. Start development server:
+   - `yarn start`
+4. Optional checks:
+   - `yarn test`
+   - `yarn lint`
+5. Build production bundle:
+   - `yarn build`
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Current Progress
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+This repository is in an **early-to-mid prototype stage**.
 
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### What is implemented
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+- Routing shell with protected routes (`AuthenticatedRoute`)
+- Basic auth token flow using Apollo cache (login/logout state handling)
+- Login and signup pages
+- Appointments module route structure (list/create/details/sub-actions)
+- Accounting module with in-memory transactions:
+  - list
+  - create form (Formik validation)
+  - edit form
+  - tabular report (`react-table` with pivots)
 
-## Learn More
+### What is still incomplete / provisional
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Several pages are placeholders (for example, `Home`, appointments screens)
+- Appointments detail actions all point to the same temporary edit component
+- Accounting data is local component state (not persisted to backend)
+- Login currently uses a fake submit path in UI logic
+- Minimal testing coverage (single render-smoke test)
+- No polished UX/styling layer yet (mostly basic markup)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Notes
 
-### Code Splitting
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
-
-### Analyzing the Bundle Size
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
-
-### Making a Progressive Web App
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
-
-### Advanced Configuration
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
-
-### Deployment
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
-
-### `npm run build` fails to minify
-
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+- The app includes Firebase initialization and GraphQL endpoint wiring, but domain features are not fully wired to persistent backend data yet.
+- The current branch contains active work on accounting transaction sub-pages, which is consistent with ongoing feature development.
